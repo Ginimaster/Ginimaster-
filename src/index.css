@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "Noto Sans Georgian", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Georgian", system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #090b14;
+    color: #f1f5f9;
+    letter-spacing: 0.01em;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes orbBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.9;
+  }
+}
+
+.animate-orb-breathe {
+  animation: orbBreathe 4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll var(--marquee-duration, 18s) linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orb-breathe {
+    animation: none;
+  }
+  .animate-marquee {
+    animation-duration: 45s;
+  }
+}
+
+/* Subtle custom scrollbar for live subtitle container */
+.subtitle-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.subtitle-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.subtitle-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}

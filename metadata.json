@@ -1,0 +1,6 @@
+{
+  "name": "Ginimaster",
+  "description": "Mobile-first voice-interactive AI English tutor designed specifically for Georgian speakers, featuring real-time conversation with Gini and Gina.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
